@@ -94,7 +94,7 @@ class Media:
     rap_video: Optional[str] = None
 
 MEDIA = Media(
-    intro_video=None,
+    intro_video="BAACAgUAAxkBAAPSaXTkYUdfrC_gCjT4X4IAAQrWFEHcAAJyIAACJymoVy2kqy7icB-dOAQ",
     car_funny_video="BAACAgIAAxkBAAMYaXJy_3YI2VYyHBPAgPUzRZbl9rYAAnSbAAKoPphLd45g3IqBidk4BA",
     numbers_photo="AgACAgIAAxkBAAMcaXJzJ6GCMSjWpY2sCd7-5clxgA8AAp4MaxuoPphL1IbgvlYxkVsBAAMCAAN5AAM4BA",
     ipad_gif="AgACAgIAAxkBAAMeaXJzK3CIZoFFpgX_2q1eav4QmeMAAp8MaxuoPphL6XJ8oI1g9SgBAAMCAAN5AAM4BA",
