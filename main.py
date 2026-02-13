@@ -1,3 +1,7 @@
+# This is a sample Python script.
+
+# Press Shift+F10 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 """
 Birthday Telegram Bot (aiogram 3.x)
 ----------------------------------
@@ -92,6 +96,8 @@ class Media:
     breakfast_ipad_video: Optional[str] = None  # video where she watches iPad
     postcard_photo: Optional[str] = None
     rap_video: Optional[str] = None
+    valentine_card: Optional[str] = None
+
 
 MEDIA = Media(
     intro_video="BAACAgUAAxkBAAPSaXTkYUdfrC_gCjT4X4IAAQrWFEHcAAJyIAACJymoVy2kqy7icB-dOAQ",
@@ -100,7 +106,8 @@ MEDIA = Media(
     ipad_gif="AgACAgIAAxkBAAMeaXJzK3CIZoFFpgX_2q1eav4QmeMAAp8MaxuoPphL6XJ8oI1g9SgBAAMCAAN5AAM4BA",
     breakfast_ipad_video= "BAACAgIAAxkBAAMaaXJzIYJJUhyZfLts5RUt6jhvBPkAAnabAAKoPphLE_81WKeC4404BA",
     postcard_photo = "AgACAgIAAxkBAAMGaXJywd3hY3KeiNbZyLxj1pRwmBkAApIMaxuoPphLLF8RZSWXQVwBAAMCAAN5AAM4BA",
-    rap_video = "BAACAgIAAxkBAAMEaXJyswRayFqsPjQdLmrnK5MsP_kAAmmbAAKoPphLCiqOvNH-ymg4BA"
+    rap_video = "BAACAgIAAxkBAAMEaXJyswRayFqsPjQdLmrnK5MsP_kAAmmbAAKoPphLCiqOvNH-ymg4BA",
+    valentine_card = "AgACAgUAAxkBAAIBXGmPBH6HGV0gDYFVJdPfP2t_Xo8xAAKKD2sb8KF5VD-a_WqCWsNKAQADAgADeQADOgQ"
 )
 
 MOMENTS_PHOTOS = [
@@ -114,7 +121,6 @@ MOMENTS_PHOTOS = [
     "AgACAgIAAxkBAAMWaXJy3wTHaSJsivbw4KaQDSjQRe0AApoMaxuoPphLSIjv18CjJ0cBAAMCAAN5AAM4BA"
 
 ]
-
 # Optional: restrict bot to only your wife (recommended)
 # Set to her Telegram user_id (int). If None -> no restriction.
 
@@ -157,7 +163,12 @@ TXT_NUMBERS_JOKE = (
     "но, к сожалению, судьба решила иначе."
 )
 
-TXT_SECRET_LOCKED = "🔐 Откроется 14 февраля❤️"
+TXT_SECRET_OPEN = (
+    "Сегодня 14 февраля!!!\n\n"
+    "Люблю тебя, котенок❤️"
+
+)
+
 
 
 # -----------------------------
@@ -393,16 +404,23 @@ async def go_breakfast(cb: CallbackQuery, bot: Bot):
 # --- secret button -> locked message ---
 @router.callback_query(F.data == "go:secret")
 async def go_secret(cb: CallbackQuery, bot: Bot):
-    if not await guard_user(cb.from_user.id, cb=cb):
+    if not await guard_user(cb.from_user.id):
+        await cb.answer("Личное. Не публичное.")
         return
 
     await cb.answer()
-    await send_video(
+
+    # 1. Текст
+    await cb.message.answer(TXT_SECRET_OPEN)
+
+    # 2. Картинка + ссылка
+    await send_photo(
         bot=bot,
         chat_id=cb.message.chat.id,
-        value=MEDIA.rap_video,
-        caption=TXT_SECRET_LOCKED,
+        value=MEDIA.valentine_card,
+        caption="🎁 Твой подарок:\nhttps://ga.gift/ru/d01cbdd73f0248478f048bc16058ff45"
     )
+
 
 @router.message(F.content_type.in_({ContentType.VIDEO, ContentType.PHOTO, ContentType.ANIMATION}))
 async def getid(message: Message):
@@ -436,3 +454,15 @@ async def main():
 if __name__ == "__main__":
     import asyncio
     asyncio.run(main())
+
+
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+
+
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
+
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
